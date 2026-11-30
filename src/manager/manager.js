@@ -422,8 +422,8 @@ function renderViewMode(container, item) {
   editBtn.type = 'button';
   editBtn.className = 'icon-btn edit-btn';
   editBtn.innerHTML = iconMarkup('edit');
-  editBtn.title = 'Edit entry';
-  editBtn.setAttribute('aria-label', 'Edit entry');
+  editBtn.title = 'Edit stash';
+  editBtn.setAttribute('aria-label', 'Edit stash');
   editBtn.onclick = () => renderEditMode(container, item);
 
   // 3. Metadata

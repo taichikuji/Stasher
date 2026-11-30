@@ -104,19 +104,19 @@
 
   <div id="notification" popover="manual" role="status" aria-atomic="true">
     <span id="notification-message"></span>
-    <button id="notification-undo" class="primary" type="button" hidden>UNDO</button>
+    <button id="notification-undo" class="primary" type="button" hidden>Undo</button>
     <button id="notification-dismiss" class="icon-btn" type="button" aria-label="Dismiss notification"><svg class="ui-icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
   </div>
 
   <dialog id="import-modal" class="modal-overlay" aria-labelledby="import-title">
     <div class="modal-box">
-      <h2 id="import-title">Import tabs</h2>
+      <h2 id="import-title" tabindex="-1" autofocus>Import tabs</h2>
       <form method="dialog">
-        <p class="modal-description"><strong>Stasher backup</strong><br>Choose a Stasher JSON backup or a OneTab text file.</p>
+        <p class="modal-description"><strong>Import from a file</strong><br>Choose a Stasher JSON backup or a OneTab text file.</p>
         <p class="modal-description"><button value="file" class="secondary">Choose file</button></p>
       </form>
-      <p class="modal-description"><label for="onetab-text"><strong>OneTab export</strong></label><br><span id="onetab-instructions">Paste the text from OneTab’s <strong>Export URLs</strong>. Keep blank lines between groups.</span></p>
-      <textarea id="onetab-text" class="edit-input" rows="5" placeholder="https://example.com | Example page" aria-describedby="onetab-instructions import-note" spellcheck="false" autofocus></textarea>
+      <p class="modal-description"><label for="onetab-text"><strong>Paste OneTab text</strong></label><br><span id="onetab-instructions">Copy from OneTab’s <strong>Export URLs</strong>. Keep blank lines between groups.</span></p>
+      <textarea id="onetab-text" class="edit-input" rows="5" placeholder="https://example.com | Example page" aria-describedby="onetab-instructions import-note" spellcheck="false"></textarea>
       <p id="import-note" class="modal-description">OneTab text exports omit group names and colors. <a href="https://github.com/taichikuji/Stasher/issues/new" target="_blank" rel="noopener noreferrer">Report an import issue</a>.</p>
       <form method="dialog" class="modal-actions">
         <button value="cancel" class="secondary">Cancel</button>

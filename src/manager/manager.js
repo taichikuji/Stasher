@@ -422,14 +422,14 @@ function renderViewMode(container, item) {
   editBtn.type = 'button';
   editBtn.className = 'icon-btn edit-btn';
   editBtn.innerHTML = iconMarkup('edit');
-  editBtn.title = 'Edit entry';
-  editBtn.setAttribute('aria-label', 'Edit entry');
+  editBtn.title = 'Edit stash';
+  editBtn.setAttribute('aria-label', 'Edit stash');
   editBtn.onclick = () => renderEditMode(container, item);
 
   // 3. Metadata
   const meta = document.createElement('span');
   meta.className = 'meta-info';
-  meta.textContent = `${tabs.length} tabs \u2022 ${formatTimestamp(item.timestamp)}`;
+  meta.textContent = `${tabs.length} ${tabs.length === 1 ? 'tab' : 'tabs'} \u2022 ${formatTimestamp(item.timestamp)}`;
 
   // 4. Action Buttons
   const actions = document.createElement('div');
@@ -439,7 +439,7 @@ function renderViewMode(container, item) {
   btnRestore.type = 'button';
   btnRestore.className = 'primary icon-only';
   btnRestore.innerHTML = iconMarkup('restore');
-  btnRestore.title = 'Restore Group';
+  btnRestore.title = 'Restore stash';
   btnRestore.setAttribute('aria-label', `Restore all tabs from ${item.title || 'stash'}`);
   btnRestore.onclick = async () => {
     btnRestore.disabled = true;
@@ -451,7 +451,7 @@ function renderViewMode(container, item) {
   btnDelete.type = 'button';
   btnDelete.className = 'danger icon-only';
   btnDelete.innerHTML = iconMarkup('delete');
-  btnDelete.title = 'Delete Group';
+  btnDelete.title = 'Delete stash';
   btnDelete.setAttribute('aria-label', `Delete ${item.title || 'stash'}`);
   btnDelete.onclick = () => deleteStash(item.id);
 

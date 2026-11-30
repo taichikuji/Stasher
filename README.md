@@ -21,7 +21,7 @@ You can view, edit, search, restore, and clean up your saved tabs from Stasher's
 ## Preview
 
 <p align="center">
-  <img src="assets/stasher-preview.webp" alt="Stasher preview" width="720">
+  <img src="assets/stasher-preview.webp" alt="Stasher in a Mac browser window, showing four saved groups and a split-tab pair" width="720">
 </p>
 
 ## How it works

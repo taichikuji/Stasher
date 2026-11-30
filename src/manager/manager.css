@@ -289,8 +289,6 @@ button.danger:hover { background-color: color-mix(in srgb, var(--red) 12%, trans
   background-color: var(--surface-hover);
 }
 
-#catBtn { font-size: 18px; }
-
 .pet-cat {
   position: fixed;
   z-index: 999;
@@ -452,6 +450,13 @@ button.danger:hover { background-color: color-mix(in srgb, var(--red) 12%, trans
 .card-header:hover .edit-btn,
 .edit-btn:focus-visible {
   opacity: 1;
+}
+
+@media (hover: none) {
+  .remove-tab-btn, .edit-btn {
+    opacity: 1;
+    color: var(--muted);
+  }
 }
 
 .icon-btn.remove-tab-btn:hover { background-color: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red); }

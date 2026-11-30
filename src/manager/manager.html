@@ -26,6 +26,13 @@
       <circle cx="12" cy="12" r="2" />
       <circle cx="12" cy="18" r="2" />
     </symbol>
+    <symbol id="icon-pet" viewBox="0 0 24 24">
+      <ellipse cx="5" cy="10" rx="2" ry="2.5" />
+      <ellipse cx="9.5" cy="5.5" rx="2" ry="2.5" />
+      <ellipse cx="14.5" cy="5.5" rx="2" ry="2.5" />
+      <ellipse cx="19" cy="10" rx="2" ry="2.5" />
+      <path d="M12 12c-2.4 0-3.1 2.2-5 3.8-2.4 2.2-.3 5.2 2.3 4.1a6.6 6.6 0 0 1 5.4 0c2.6 1.1 4.7-1.9 2.3-4.1-1.9-1.6-2.6-3.8-5-3.8Z" />
+    </symbol>
     <symbol id="icon-export" viewBox="3 3 18 18">
       <path d="M19 15v2a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-2M12 15V5m0 0 2 2m-2-2-2 2" />
     </symbol>
@@ -78,7 +85,7 @@
       <input id="searchInput" class="search-input" type="search" placeholder="Search stashes…" autocomplete="off">
     </div>
     <div class="header-actions" role="group" aria-label="Stash actions">
-      <button id="catBtn" class="icon-button" type="button" aria-label="Pet" title="Pet">🐈</button>
+      <button id="catBtn" class="icon-button" type="button" aria-label="Pet the cat" title="Pet the cat"><svg class="ui-icon" aria-hidden="true"><use href="#icon-pet"></use></svg></button>
       <button id="moreBtn" class="icon-button" type="button" popovertarget="actions-menu" aria-label="More actions" title="More actions"><svg class="ui-icon" aria-hidden="true"><use href="#icon-more"></use></svg></button>
       <div id="actions-menu" class="actions-menu" popover="auto" role="group" aria-label="More stash actions">
         <a class="actions-menu-item" href="https://github.com/taichikuji/Stasher/wiki/How-to-use-Stasher" target="_blank" rel="noopener noreferrer"><svg class="ui-icon" aria-hidden="true"><use href="#icon-help"></use></svg>Help</a>
@@ -97,22 +104,20 @@
 
   <div id="notification" popover="manual" role="status" aria-atomic="true">
     <span id="notification-message"></span>
-    <button id="notification-undo" class="primary" type="button" hidden>UNDO</button>
+    <button id="notification-undo" class="primary" type="button" hidden>Undo</button>
     <button id="notification-dismiss" class="icon-btn" type="button" aria-label="Dismiss notification"><svg class="ui-icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
   </div>
 
-  <dialog id="import-modal" class="modal-overlay" aria-labelledby="import-title" aria-describedby="import-description import-note">
+  <dialog id="import-modal" class="modal-overlay" aria-labelledby="import-title">
     <div class="modal-box">
-      <h2 id="import-title">Import tabs</h2>
-      <p id="import-description" class="modal-description">Coming from OneTab, or another Stasher instance? Welcome!</p>
+      <h2 id="import-title" tabindex="-1" autofocus>Import tabs</h2>
       <form method="dialog">
-        <p class="modal-description"><strong>Importing from Stasher?</strong></p>
+        <p class="modal-description"><strong>Import from a file</strong><br>Choose a Stasher JSON backup or a OneTab text file.</p>
         <p class="modal-description"><button value="file" class="secondary">Choose file</button></p>
       </form>
-      <p class="modal-description"><label for="onetab-text"><strong>Importing from OneTab?</strong></label></p>
-      <p id="onetab-instructions" class="modal-description">In OneTab's <strong>Import &amp; Export</strong> page, copy the text under <strong>Export URLs</strong>. Paste it below, keeping blank lines between groups, then click <strong>Import</strong>.</p>
-      <textarea id="onetab-text" class="edit-input" rows="5" placeholder="https://example.com | Example page" aria-describedby="onetab-instructions import-note" spellcheck="false" autofocus></textarea>
-      <p id="import-note" class="modal-description">Note: OneTab text exports omit group names and colors. If anything looks strange, <a href="https://github.com/taichikuji/Stasher/issues/new" target="_blank" rel="noopener noreferrer">report it here</a>.</p>
+      <p class="modal-description"><label for="onetab-text"><strong>Paste OneTab text</strong></label><br><span id="onetab-instructions">Copy from OneTab’s <strong>Export URLs</strong>. Keep blank lines between groups.</span></p>
+      <textarea id="onetab-text" class="edit-input" rows="5" placeholder="https://example.com | Example page" aria-describedby="onetab-instructions import-note" spellcheck="false"></textarea>
+      <p id="import-note" class="modal-description">OneTab text exports omit group names and colors. <a href="https://github.com/taichikuji/Stasher/issues/new" target="_blank" rel="noopener noreferrer">Report an import issue</a>.</p>
       <form method="dialog" class="modal-actions">
         <button value="cancel" class="secondary">Cancel</button>
         <button value="confirm" class="primary filled">Import</button>
@@ -133,7 +138,7 @@
 
   <dialog id="settings-modal" class="modal-overlay" aria-labelledby="settings-title" aria-describedby="settings-description">
     <div class="modal-box">
-      <h2 id="settings-title">Settings</h2>
+      <h2 id="settings-title" tabindex="-1" autofocus>Settings</h2>
       <p id="settings-description" class="modal-description">Changes are saved automatically.</p>
       <div class="settings-row">
         <div><label for="openOnStartup">Open Stasher on browser startup</label><p id="startup-default">Default: Does not open automatically.</p></div>
@@ -157,7 +162,7 @@
       </div>
       <p id="settings-error" role="alert" hidden></p>
       <form method="dialog" class="modal-actions">
-        <button value="done" class="primary filled" autofocus>Done</button>
+        <button value="done" class="primary filled">Done</button>
       </form>
     </div>
   </dialog>

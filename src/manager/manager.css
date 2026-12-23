@@ -114,7 +114,8 @@ a {
 .error-state { color: var(--red); }
 
 .header,
-.stash-card {
+.stash-card,
+.open-tabs-panel {
   margin-bottom: 20px;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -231,7 +232,183 @@ button.danger:hover { background-color: color-mix(in srgb, var(--red) 12%, trans
 .header-actions .icon-button {
   display: grid;
   place-items: center;
-  width: 32px;
+  width: 32px;0s
+1
+Run bun test
+4
+bun test v1.4.2 (744846f84)
+5
+
+6
+tests/manager-drop.test.js:
+7
+  
+8
+
+9
+tests/contrast.test.js:
+10
+  (pass) manager color roles meet WCAG 2.2 contrast targets [2.03ms]
+11
+  
+12
+
+13
+tests/extension.test.js:
+14
+  AssertionError [ERR_ASSERTION]: exclude manager and unsupported tabs
+15
+  
+16
+  0 !== 2
+17
+  
+18
+      at run (/home/runner/work/Stasher/Stasher/tests/manager-drop.test.js:246:10) {
+19
+    generatedMessage: false,
+20
+    actual: 0,
+21
+    expected: 2,
+22
+    operator: 'strictEqual',
+23
+    code: 'ERR_ASSERTION',
+24
+    diff: 'simple'
+25
+  }
+26
+  (pass) stashes a tab group through the Chromium extension API [2.84ms]
+27
+  (pass) stashing selects the manager only after source tabs finish closing [1.23ms]
+28
+  (pass) visible side panels receive group, loose-tab, and context-menu stashes without a dashboard [10.07ms]
+29
+  (pass) closing or hiding the side panel restores dashboard opening without restarting the worker [1.03ms]
+30
+  (pass) dashboard tabs and side panels in other windows cannot suppress the current dashboard [1.87ms]
+31
+  (pass) only the matching side panel responds when multiple managers are open [2.71ms]
+32
+  (pass) the visible full manager hides its own panel, including when a panel is opened beside it [1.16ms]
+33
+  (pass) an existing dashboard is left alone with a visible panel and reused after it is hidden [1.41ms]
+34
+  (pass) stashing every tab keeps a New Tab open before removing the saved tabs [2.16ms]
+35
+  (pass) a failed New Tab creation keeps saved source tabs open [1.21ms]
+36
+  (pass) a missing or failed visibility responder preserves normal dashboard behavior [0.88ms]
+37
+  (pass) JSON import reports invalid stashes and preserves valid ones [1.63ms]
+38
+  (pass) import keeps current stashes and the first valid occurrence of each normalized ID [3.43ms]
+39
+  (pass) empty and invalid JSON imports leave storage untouched and report skipped entries [0.92ms]
+40
+  (pass) failed import storage reads and writes preserve saved data and reset the import controls [1.96ms]
+41
+  (pass) malformed and oversized imports retain validation limits without writing storage [6.45ms]
+42
+  (pass) valid OneTab import keeps groups and reports the added stash count [1.23ms]
+43
+  (pass) OneTab import remains all-or-nothing for unsupported URLs [0.93ms]
+44
+  (pass) split entries preserve favicons, pane order, individual deletion, and Undo [2.24ms]
+45
+  (pass) split indicators require exactly two adjacent eligible partners and distinguish multiple pairs [1.38ms]
+46
+  (pass) a split pair highlighted by the browser stashes the whole active group from either pane [2.34ms]
+47
+  (pass) an ungrouped split pair follows the usual loose-tabs stash behavior [0.58ms]
+48
+  (pass) explicit selections still take precedence over whole groups, including extra tabs beside a split pair [1.66ms]
+49
+  (pass) right-clicking one split pane stashes only that tab [0.62ms]
+50
+  (pass) split pairs survive duplicate filtering and JSON backup import [6.56ms]
+51
+  (pass) JSON imports reject invalid split identifiers without changing existing stashes [3.60ms]
+52
+  (pass) restore recreates split pairs with the saved group, destination, order, and retention setting [16.19ms]
+53
+  (pass) restore pairs each saved split separately and ignores missing or invalid partners [4.75ms]
+54
+  (pass) unavailable split APIs and split creation failures preserve the stash and explain the result [3.10ms]
+55
+  (pass) failed stash reads and writes keep every selected tab open and preserve saved data [6.32ms]
+56
+  (pass) concurrent stashing contexts serialize updates and never close tabs before saving [2.07ms]
+57
+  (pass) a failed stash write releases the lock for a concurrent successful save [0.91ms]
+58
+  (pass) restoration preserves tab order, grouping, destination, and the keep-after-restore setting [9.42ms]
+59
+  (pass) failed restore reads, browser operations, and cleanup retain the saved stash [5.69ms]
+60
+  (pass) restore reads current saved tabs, filters unsafe URLs, and ignores missing stashes [1.05ms]
+61
+  (pass) the restore guard spans contexts, pending creation, and partial failure, then permits retry [4.99ms]
+62
+  (pass) restore cleanup preserves edits made while tabs are opening [2.40ms]
+63
+  (pass) stash, individual-tab, and last-tab deletion can each be undone [4.53ms]
+64
+  (pass) Undo preserves newer stash edits and tabs, and avoids replacing a reused stash ID [2.44ms]
+65
+  (pass) failed stash and tab deletions preserve storage without offering a false Undo [2.60ms]
+66
+  (pass) failed Undo remains available for retry [3.41ms]
+67
+  (pass) pending Undo blocks duplicate clicks and cannot expire during a slow save [2.13ms]
+68
+  (pass) Delete All only clears pending Undo after confirmed, successful deletion [4.07ms]
+69
+  (pass) settings default off, save only the changed preference, and persist across managers [3.64ms]
+70
+  (pass) failed preference saves revert every switch and allow retry [6.29ms]
+71
+  (pass) unreadable preferences disable all settings and block unsafe restoration [1.82ms]
+72
+  (pass) settings synchronize changes and removals between open managers [1.76ms]
+73
+  (pass) settings discard stale reads after concurrent preference changes [0.85ms]
+74
+  (pass) reopening settings preserves pending-save protection through success and failure [1.37ms]
+75
+  (pass) manifest defines a Chromium MV3 service worker [0.24ms]
+76
+  (pass) manifest defines native stash and side-panel shortcuts and no options page [0.09ms]
+77
+  (pass) do not close tabs that changed while storage was pending [2.90ms]
+78
+  (pass) stale tab positions cannot remove a different saved URL [0.97ms]
+79
+  (pass) legacy numeric IDs import, empty IDs and empty stashes do not [1.07ms]
+80
+  (pass) failed edits report the error and keep the original stash [1.25ms]
+81
+  (pass) Delete All does not delete a stash added during confirmation [1.12ms]
+82
+  (pass) Find selects search outside editors and Escape dismisses Undo [1.03ms]
+83
+  (pass) legacy stashes without a date still render a readable tab count [0.66ms]
+84
+  
+85
+
+86
+ 59 pass
+87
+ 0 fail
+88
+Ran 59 tests across 3 files. [199.00ms]
+89
+Error: Process completed with exit code 1.
+Post Run oven-sh/setup-bun@v2
+
   height: 32px;
   padding: 0;
   color: var(--muted);
@@ -298,9 +475,70 @@ button.danger:hover { background-color: color-mix(in srgb, var(--red) 12%, trans
   transform: translate(-50%, -50%);
 }
 
+.open-tabs-panel {
+  overflow: hidden;
+}
+
+.open-tabs-panel > summary {
+  cursor: pointer;
+  padding: 12px 18px;
+  font-weight: 600;
+}
+
+.open-tabs-panel > summary:hover,
+.open-tab:hover { background: var(--surface-hover); }
+
+.open-tabs-panel > p {
+  margin: 0;
+  padding: 0 18px 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.open-tabs-list {
+  max-height: 180px;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0 10px 10px;
+}
+
+.open-tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 5px;
+  cursor: grab;
+  user-select: none;
+}
+
+.open-tab:active { cursor: grabbing; }
+
+.open-tab-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.open-tab-empty {
+  padding: 8px;
+  color: var(--muted);
+}
+
 .stash-card {
   overflow: hidden;
   transition: background-color 0.3s;
+}
+
+.stash-card.drop-target {
+  border-color: var(--blue);
+  outline: 2px dashed var(--blue);
+  outline-offset: -5px;
+  background: color-mix(in srgb, var(--blue) 8%, var(--surface));
 }
 
 .stash-card.collapsed .link-list {

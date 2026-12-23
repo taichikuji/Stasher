@@ -67,6 +67,9 @@
     <symbol id="icon-down" viewBox="3 3 18 18">
       <path d="m19 9-6.29 6.29a1 1 0 0 1-1.42 0L5 9" />
     </symbol>
+    <symbol id="icon-add" viewBox="3 3 18 18">
+      <path d="M12 5v14M5 12h14" />
+    </symbol>
   </svg>
 
   <header class="header">
@@ -97,6 +100,11 @@
       </div>
     </div>
   </header>
+  <details id="open-tabs-panel" class="open-tabs-panel" open>
+    <summary>Open tabs <span id="open-tabs-count" aria-live="polite"></span></summary>
+    <p id="open-tabs-hint">Drag a tab from this list onto a stash to save and close it. Dropping a page link saves a copy.</p>
+    <ul id="open-tabs-list" class="open-tabs-list" aria-describedby="open-tabs-hint"></ul>
+  </details>
   <input type="file" id="importFile" accept=".json,.txt" hidden aria-label="Import Stasher JSON or OneTab text file">
 
   <main id="stash-container" tabindex="-1" aria-live="polite">
